@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<main class="page">
+  <h1 class="headline">Welcome, {{ session["user_name"] }}!</h1>
+  <p class="subtitle-main">
+    Your personal diabetes health management center
+  </p>
+
+  <section class="cards">
+    <!-- Risk Calculator -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle red">🧮</div>
+        <div class="card-title">Risk Calculator</div>
+      </div>
+      <div class="card-body">
+        Calculate your diabetes risk based on health metrics and predictive models.
+      </div>
+      <a class="btn-outline red" href="{{ url_for('calculator') }}">→ Open</a>
+    </article>
+
+    <!-- BMI Calculator -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle cyan">⚖️</div>
+        <div class="card-title">BMI Calculator</div>
+      </div>
+      <div class="card-body">
+        Compute your Body Mass Index (BMI) and get health guidance based on your BMI category.
+      </div>
+      <a class="btn-outline cyan" href="{{ url_for('bmi') }}">→ Open</a>
+    </article>
+
+    <!-- Symptoms Checker -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle red">🔍</div>
+        <div class="card-title">Symptoms Checker</div>
+      </div>
+      <div class="card-body">
+        Check your diabetes risk by selecting symptoms you're experiencing right now.
+      </div>
+      <a class="btn-outline red" href="{{ url_for('symptoms_checker') }}">→ Open</a>
+    </article>
+
+    <!-- Precautions -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle blue">🛡️</div>
+        <div class="card-title">Precautions</div>
+      </div>
+      <div class="card-body">
+        Learn essential precautions and preventive measures for managing diabetes effectively.
+      </div>
+      <a class="btn-outline blue" href="{{ url_for('precautions') }}">→ Open</a>
+    </article>
+
+    <!-- AI Diet Recommendation -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle purple">🤖</div>
+        <div class="card-title">AI Diet Generator</div>
+      </div>
+      <div class="card-body">
+        Get personalized meal plans powered by AI based on your health profile and preferences.
+      </div>
+      <a class="btn-outline purple" href="{{ url_for('diet_recommendation') }}">→ Open</a>
+    </article>
+
+    <!-- Diet Plans -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle green">🥗</div>
+        <div class="card-title">Diet Plans</div>
+      </div>
+      <div class="card-body">
+        Discover recommended diets and meal plans to maintain healthy blood sugar levels.
+      </div>
+      <a class="btn-outline green" href="{{ url_for('diet') }}">→ Open</a>
+    </article>
+
+    <!-- Sugar Levels -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle yellow">🔍</div>
+        <div class="card-title">Food Search</div>
+      </div>
+      <div class="card-body">
+        Search foods to check their GI index, sugar content, and find healthier alternatives.
+      </div>
+      <a class="btn-outline yellow" href="{{ url_for('food_search') }}">→ Open</a>
+    </article>
+
+    <!-- Exercises -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle cyan">🚴</div>
+        <div class="card-title">Exercises</div>
+      </div>
+      <div class="card-body">
+        Explore recommended exercises and activity routines to support diabetes management.
+      </div>
+      <a class="btn-outline cyan" href="{{ url_for('exercises') }}">→ Open</a>
+    </article>
+
+    <!-- Health Dashboard -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle blue">❤️</div>
+        <div class="card-title">Health Dashboard</div>
+      </div>
+      <div class="card-body">
+        View your overall health score, statistics, and track your wellness progress.
+      </div>
+      <a class="btn-outline blue" href="{{ url_for('health_dashboard') }}">→ Open</a>
+    </article>
+
+    <!-- Water Tracker -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle cyan">💧</div>
+        <div class="card-title">Water Tracker</div>
+      </div>
+      <div class="card-body">
+        Track your daily water intake and stay hydrated for optimal health.
+      </div>
+      <a class="btn-outline cyan" href="{{ url_for('log_water') }}">→ Open</a>
+    </article>
+
+    <!-- Exercise Logger -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle green">🏃</div>
+        <div class="card-title">Exercise Logger</div>
+      </div>
+      <div class="card-body">
+        Log your workouts and track calories burned to monitor your fitness progress.
+      </div>
+      <a class="btn-outline green" href="{{ url_for('log_exercise') }}">→ Open</a>
+    </article>
+
+    <!-- Health Tips -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle yellow">💡</div>
+        <div class="card-title">Health Tips</div>
+      </div>
+      <div class="card-body">
+        Get daily health tips and wellness advice for managing diabetes effectively.
+      </div>
+      <a class="btn-outline yellow" href="{{ url_for('health_tips_route') }}">→ Open</a>
+    </article>
+
+    <!-- FAQ -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle purple">❓</div>
+        <div class="card-title">FAQ</div>
+      </div>
+      <div class="card-body">
+        Find answers to frequently asked questions about diabetes and health management.
+      </div>
+      <a class="btn-outline purple" href="{{ url_for('faq') }}">→ Open</a>
+    </article>
+
+    <!-- Lab Results -->
+    <article class="card-dashboard">
+      <div class="card-header">
+        <div class="card-icon-circle red">🧬</div>
+        <div class="card-title">Lab Results</div>
+      </div>
+      <div class="card-body">
+        Track and monitor your lab test results over time for comprehensive health tracking.
+      </div>
+      <a class="btn-outline red" href="{{ url_for('lab_results') }}">→ Open</a>
+    </article>
+  </section>
+</main>
+{% endblock %}
